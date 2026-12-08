@@ -1,0 +1,68 @@
+{
+  "scenario": "commute_oos_and_ood_validation_cases",
+  "ood_tidal_cases": [
+    {
+      "case_id": "OOD-FLAT-NEG",
+      "dispatch_id": "DSP-OOD-01",
+      "commuter_id": "EMP-99001",
+      "corridor_id": "north_park",
+      "stop_density_per_km": 1.2,
+      "tidal_direction": "inbound_morning",
+      "vehicle_seats": 45,
+      "metro_hub": "M13-Xierqi",
+      "departure_slot": "07:50",
+      "risk_logits": [-6.2, -6.5, -6.8, -7.1],
+      "expected_ood_rejected": true
+    },
+    {
+      "case_id": "OOD-DEADHEAD-SURGE",
+      "dispatch_id": "DSP-OOD-02",
+      "commuter_id": "EMP-99002",
+      "corridor_id": "north_park",
+      "stop_density_per_km": 9.8,
+      "tidal_direction": "inbound_morning",
+      "vehicle_seats": 45,
+      "metro_hub": "M13-Xierqi",
+      "departure_slot": "03:10",
+      "risk_logits": [-5.0, -5.2, -5.4, -5.6],
+      "expected_ood_rejected": true
+    },
+    {
+      "case_id": "IN-DIST-NOMINAL",
+      "dispatch_id": "DSP-ID-03",
+      "commuter_id": "EMP-10200",
+      "corridor_id": "north_park",
+      "stop_density_per_km": 1.5,
+      "tidal_direction": "inbound_morning",
+      "vehicle_seats": 45,
+      "metro_hub": "M13-Xierqi",
+      "departure_slot": "08:00",
+      "risk_logits": [4.4, 1.0, -1.2, -2.5],
+      "expected_ood_rejected": false
+    }
+  ],
+  "extreme_logit_cases": [
+    {
+      "case_id": "EXTREME-POS-500",
+      "logits": [500.0, 498.5, 495.0, 490.0]
+    },
+    {
+      "case_id": "EXTREME-NEG-500",
+      "logits": [-500.0, -502.0, -505.0, -510.0]
+    }
+  ],
+  "bucket_edge_cases": {
+    "empty_vs_control": {
+      "control": {"total_trips": 50, "ontime_trips": 45, "occupied_seats": 1600, "total_seats": 2250},
+      "treatment": {"total_trips": 0, "ontime_trips": 0, "occupied_seats": 0, "total_seats": 0}
+    },
+    "zero_delay_vs_control": {
+      "control": {"total_trips": 50, "ontime_trips": 40, "occupied_seats": 1500, "total_seats": 2250},
+      "treatment": {"total_trips": 50, "ontime_trips": 50, "occupied_seats": 1900, "total_seats": 2250}
+    },
+    "zero_baseline_delay": {
+      "control": {"total_trips": 40, "ontime_trips": 40, "occupied_seats": 1400, "total_seats": 1800},
+      "treatment": {"total_trips": 40, "ontime_trips": 36, "occupied_seats": 1450, "total_seats": 1800}
+    }
+  }
+}

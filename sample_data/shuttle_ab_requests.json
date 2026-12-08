@@ -1,0 +1,49 @@
+{
+  "timestamp_utc": "2026-06-15T00:15:00Z",
+  "requests": [
+    {
+      "dispatch_id": "DSP-20260615-001",
+      "commuter_id": "EMP-10482",
+      "corridor_id": "north_park",
+      "stop_density_per_km": 1.4,
+      "tidal_direction": "inbound_morning",
+      "vehicle_seats": 45,
+      "metro_hub": "M13-Xierqi",
+      "departure_slot": "07:45",
+      "risk_logits": [4.2, 1.1, -0.8, -2.4]
+    },
+    {
+      "dispatch_id": "DSP-20260615-002",
+      "commuter_id": "EMP-10891",
+      "corridor_id": "north_park",
+      "stop_density_per_km": 2.1,
+      "tidal_direction": "inbound_morning",
+      "vehicle_seats": 53,
+      "metro_hub": "M13-Shangdi",
+      "departure_slot": "08:05",
+      "risk_logits": [3.8, 0.9, -1.2, -2.0]
+    },
+    {
+      "dispatch_id": "DSP-20260615-003",
+      "commuter_id": "EMP-20314",
+      "corridor_id": "south_park",
+      "stop_density_per_km": 1.8,
+      "tidal_direction": "outbound_evening",
+      "vehicle_seats": 33,
+      "metro_hub": "M4-Zhongguancun",
+      "departure_slot": "18:15",
+      "risk_logits": [4.5, 0.7, -1.5, -3.1]
+    },
+    {
+      "dispatch_id": "DSP-20260615-004",
+      "commuter_id": "EMP-31005",
+      "corridor_id": "north_park",
+      "stop_density_per_km": 0.9,
+      "tidal_direction": "bidirectional_loop",
+      "vehicle_seats": 19,
+      "metro_hub": "M10-Mudanyuan",
+      "departure_slot": "08:30",
+      "risk_logits": [3.6, 1.3, -0.5, -1.9]
+    }
+  ]
+}

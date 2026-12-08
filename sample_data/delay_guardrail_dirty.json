@@ -1,0 +1,69 @@
+{
+  "scenario": "morning_peak_guardrail_dirty_mix",
+  "at_utc": "2026-06-15T00:30:00Z",
+  "srm_observation": {
+    "expected_bps": {
+      "control_regular": 4000,
+      "treat_express_skip": 3500,
+      "treat_dynamic_metro": 2500
+    },
+    "observed_counts": {
+      "control_regular": 510,
+      "treat_express_skip": 290,
+      "treat_dynamic_metro": 200
+    }
+  },
+  "welford_delay_streams": {
+    "large_offset_minutes": [
+      1000000.012, 1000000.018, 1000000.015, 1000000.021, 1000000.014,
+      1000000.019, 1000000.013, 1000000.016, 1000000.017, 1000000.015
+    ],
+    "zero_variance_constant": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05]
+  },
+  "breaker_metrics": {
+    "total_trips": 120,
+    "delayed_trips": 24,
+    "full_load_missed_trips": 15,
+    "risk_logits": [-4.8, -5.1, -5.3, -5.5]
+  },
+  "overlapping_window_probe": [
+    {
+      "experiment_id": "exp_overlap_alpha",
+      "mutex_domain": "corridor_north_park",
+      "priority": 100,
+      "specificity": 10,
+      "start_utc": "2026-06-15T07:00:00+08:00",
+      "end_utc": "2026-06-15T09:00:00+08:00",
+      "variants": [{"name": "a", "weight": 0.5}, {"name": "b", "weight": 0.5}]
+    },
+    {
+      "experiment_id": "exp_overlap_beta",
+      "mutex_domain": "corridor_north_park",
+      "priority": 90,
+      "specificity": 10,
+      "start_utc": "2026-06-15T00:30:00Z",
+      "end_utc": "2026-06-15T02:00:00Z",
+      "variants": [{"name": "c", "weight": 0.5}, {"name": "d", "weight": 0.5}]
+    }
+  ],
+  "uplift_buckets": {
+    "control": {
+      "total_trips": 80,
+      "ontime_trips": 74,
+      "occupied_seats": 2880,
+      "total_seats": 3600
+    },
+    "treat_express_skip": {
+      "total_trips": 0,
+      "ontime_trips": 0,
+      "occupied_seats": 0,
+      "total_seats": 0
+    },
+    "treat_zero_delay": {
+      "total_trips": 45,
+      "ontime_trips": 45,
+      "occupied_seats": 1820,
+      "total_seats": 2025
+    }
+  }
+}

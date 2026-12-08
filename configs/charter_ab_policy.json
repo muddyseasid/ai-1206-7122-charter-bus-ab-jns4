@@ -1,0 +1,30 @@
+{
+  "policy_id": "charter-bus-commute-policy-v1",
+  "total_basis_points": 10000,
+  "srm_alpha": 0.001,
+  "min_trip_samples": 20,
+  "breaker": {
+    "warn_delay_rate": 0.08,
+    "trip_delay_rate": 0.14,
+    "warn_full_load_miss_rate": 0.05,
+    "trip_full_load_miss_rate": 0.10,
+    "temperature": 1.25,
+    "free_energy_ood_threshold": 2.50,
+    "severe_risk_logit_cap": 500.0
+  },
+  "uplift": {
+    "confidence_z": 1.959963984540054,
+    "min_valid_bucket_trips": 5
+  },
+  "router": {
+    "allowed_tidal_directions": [
+      "inbound_morning",
+      "outbound_evening",
+      "bidirectional_loop"
+    ],
+    "allowed_vehicle_seats": [19, 33, 45, 53],
+    "min_stop_density_per_km": 0.2,
+    "max_stop_density_per_km": 4.5,
+    "default_salt": "park-commute-2026-ortho"
+  }
+}

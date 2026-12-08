@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "charter-bus-ab"
+version = "1.0.0"
+description = "Enterprise charter bus commute orthogonal A/B routing and morning-peak delay fault-breaker engine"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]

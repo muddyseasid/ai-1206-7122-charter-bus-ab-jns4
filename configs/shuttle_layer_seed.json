@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "operator": "commute_dispatch_admin",
+  "note": "Initial orthogonal layers for enterprise charter shuttle dispatch",
+  "layers": [
+    {
+      "layer_id": "layer_stop_cadence",
+      "layer_type": "orthogonal",
+      "salt": "salt_stop_cadence_v1",
+      "description": "Orthogonal experiment layer for express vs multi-stop corridor dispatch",
+      "experiments": [
+        {
+          "experiment_id": "exp_express_skip_stop",
+          "mutex_domain": "corridor_north_park",
+          "priority": 100,
+          "specificity": 20,
+          "start_utc": "2026-01-01T00:00:00Z",
+          "end_utc": "2027-01-01T00:00:00Z",
+          "corridor_tags": ["north_park", "xierqi", "shangdi"],
+          "variants": [
+            {"name": "control_regular", "weight": 0.40},
+            {"name": "treat_express_skip", "weight": 0.35},
+            {"name": "treat_dynamic_metro", "weight": 0.25}
+          ]
+        },
+        {
+          "experiment_id": "exp_south_feeder_loop",
+          "mutex_domain": "corridor_south_park",
+          "priority": 90,
+          "specificity": 15,
+          "start_utc": "2026-01-01T00:00:00Z",
+          "end_utc": "2027-01-01T00:00:00Z",
+          "corridor_tags": ["south_park", "zhongguancun"],
+          "variants": [
+            {"name": "control_fixed_loop", "weight": 0.50},
+            {"name": "treat_tidal_short_turn", "weight": 0.50}
+          ]
+        }
+      ]
+    },
+    {
+      "layer_id": "layer_coach_sizing",
+      "layer_type": "orthogonal",
+      "salt": "salt_coach_sizing_v1",
+      "description": "Orthogonal experiment layer for coach seat allocation and metro transfer sync",
+      "experiments": [
+        {
+          "experiment_id": "exp_jumbo_coach_dispatch",
+          "mutex_domain": "fleet_sizing_all",
+          "priority": 80,
+          "specificity": 10,
+          "start_utc": "2026-01-01T00:00:00Z",
+          "end_utc": "2027-01-01T00:00:00Z",
+          "corridor_tags": ["north_park", "south_park", "xierqi", "shangdi", "zhongguancun"],
+          "variants": [
+            {"name": "control_33_seat", "weight": 0.3333},
+            {"name": "treat_45_seat", "weight": 0.3333},
+            {"name": "treat_53_jumbo", "weight": 0.3334}
+          ]
+        }
+      ]
+    }
+  ]
+}
